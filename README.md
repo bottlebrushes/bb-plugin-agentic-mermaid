@@ -1,6 +1,6 @@
 # Agentic Mermaid for bb
 
-Replaces bb's chat Mermaid renderer with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid. Every ```` ```mermaid ```` block in chat and in Markdown file previews renders through it. bb's own block chrome keeps working: the source toggle, copy, and the pan/zoom dialog.
+Replaces bb's chat Mermaid renderer with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid. Every ```` ```mermaid ```` block in chat, in Markdown file previews, and in Docs documents (the `::docs` card and the Docs tab) renders through it. bb's own block chrome keeps working: the source toggle, copy, and the pan/zoom dialog.
 
 | Diagram | Renderer |
 |---|---|
@@ -28,10 +28,11 @@ bb has no plugin slot for Markdown code blocks, so the plugin works through bb i
 
 - **Renderer swap** (`mermaid-renderer.ts`): bb lazily imports one hashed Mermaid module (`/assets/mermaid.core-<hash>.js`) and calls its `render(id, source)` for each diagram. The content script finds that URL in bb's bundle, imports the same module (ES modules are singletons per URL), and replaces `render`. Unwanted or failed renders call the original.
 - **Pre-load diagrams** (`stock-diagrams.ts`): on a page load bb draws visible diagrams before plugin bundles arrive, and caches them per page. A `MutationObserver` finds those stock SVGs, reads the block's Mermaid source from its React state, and swaps in the agentic-mermaid SVG through the block's own state setter.
+- **Docs** (`docs-diagrams.ts`): Docs is a Tiptap editor inside the builtin Docs plugin and does not use bb's chat Markdown. Tiptap exposes each editor on its root element, so the plugin installs a ProseMirror node view for `mermaid` code blocks in Docs editors. A node view only changes the display: the document, and the Markdown Docs autosaves, keeps the Mermaid source. The block shows the diagram; clicking it (or moving the cursor into it) in an editable document shows the source above a live preview. Other code blocks keep Docs' rendering.
 - **Lazy renderer** (`server.ts`, `renderer-route.ts`): bb's plugin bundler inlines dynamic imports, which would add about 2.5 MB to every bb page load. Instead the backend serves agentic-mermaid's code-split browser build from `/api/v1/plugins/agentic-mermaid/http/agentic-mermaid/<version>/`, and the browser downloads only the diagram families a conversation uses.
 - **Isolation**: agentic-mermaid's SVG `<style>` rules are unscoped and would restyle every SVG in bb, so each rule is prefixed with the diagram's id. Marker and def ids are namespaced per diagram. Rendering runs in agentic-mermaid's `strict` security mode (no external fetches; labels are escaped).
 
-Because it depends on bb internals, a bb update can break it. If the Mermaid module can't be found, or the React state doesn't have the expected shape, the plugin does nothing and bb's stock renderer stays in place. `gallery.md` contains one diagram of every type; open it in bb's file preview to check rendering after an upgrade.
+Because it depends on bb internals, a bb update can break it. If the Mermaid module can't be found, or the React state doesn't have the expected shape, the plugin does nothing and bb's stock renderer stays in place. If a Docs editor stops exposing its Tiptap instance, Docs goes back to showing Mermaid as code. `gallery.md` contains one diagram of every type; open it in bb's file preview to check rendering after an upgrade.
 
 ## Known gaps
 

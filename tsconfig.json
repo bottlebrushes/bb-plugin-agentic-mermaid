@@ -22,6 +22,7 @@
     "app.tsx",
     "mermaid-renderer.ts",
     "renderer-route.ts",
-    "stock-diagrams.ts"
+    "stock-diagrams.ts",
+    "docs-diagrams.ts"
   ]
 }

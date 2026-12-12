@@ -11,6 +11,7 @@
 // not support, and any render error fall through to bb's original `render`.
 // Diagrams bb drew before this plugin loaded are upgraded by stock-diagrams.ts.
 import type { renderMermaidSVGAsync } from "agentic-mermaid/browser/lazy";
+import { installDocsDiagrams } from "./docs-diagrams";
 import { RENDERER_ROUTE } from "./renderer-route";
 import { upgradeStockDiagrams } from "./stock-diagrams";
 
@@ -203,20 +204,28 @@ function createAgenticRender(rendererUrl: string): AgenticRender {
 }
 
 export async function installAgenticMermaid(pluginId: string, signal: AbortSignal): Promise<(() => void) | undefined> {
-  const coreUrl = await findMermaidCoreUrl(signal);
-  if (!coreUrl) {
-    console.warn("[agentic-mermaid] could not locate bb's Mermaid module; leaving the stock renderer in place");
-    return undefined;
-  }
-  // Runtime-selected specifier: the hashed URL differs per bb release.
-  const coreModule: unknown = await import(/* @vite-ignore */ coreUrl.href);
-  if (signal.aborted || !isMermaidModule(coreModule)) return undefined;
-  const mermaid = coreModule.default;
   const renderAgentic = createAgenticRender(
     new URL(`/api/v1/plugins/${pluginId}/http${RENDERER_ROUTE}/index.js`, location.origin).href,
   );
+  // Locating bb's Mermaid module can mean fetching and scanning the app bundle,
+  // which takes seconds on a page that has not drawn chat Markdown yet. Docs only
+  // needs it as the fallback renderer, so it starts now and waits for it then.
+  const stockMermaid = loadStockMermaid(signal);
 
-  const original = mermaid.render;
+  // Docs draws code blocks itself rather than through bb's Markdown, so it gets its own node view.
+  const stopDocs = installDocsDiagrams(async (id, text) => {
+    const vertical = verticalize(text);
+    const svg = await renderAgentic(id, vertical);
+    if (svg !== null) return svg;
+    const stock = await stockMermaid;
+    if (stock === null) throw new Error("bb's Mermaid renderer is unavailable");
+    const result = await stock.original.call(stock.mermaid, id, vertical);
+    return markSvg(result.svg) ?? result.svg;
+  });
+
+  const stock = await stockMermaid;
+  if (stock === null || signal.aborted) return stopDocs;
+  const { mermaid, original } = stock;
   const patched: MermaidRender = async function (this: unknown, id, text, container) {
     const vertical = verticalize(text);
     const svg = await renderAgentic(id, vertical);
@@ -239,7 +248,26 @@ export async function installAgenticMermaid(pluginId: string, signal: AbortSigna
   });
 
   return () => {
+    stopDocs();
     stopUpgrading();
     if (mermaid.render === patched) mermaid.render = original;
   };
+}
+
+/** bb's Mermaid module and its unpatched `render`, or `null` when it cannot be found. */
+async function loadStockMermaid(signal: AbortSignal): Promise<{ mermaid: MermaidApi; original: MermaidRender } | null> {
+  try {
+    const coreUrl = await findMermaidCoreUrl(signal);
+    if (!coreUrl) {
+      console.warn("[agentic-mermaid] could not locate bb's Mermaid module; leaving the stock renderer in place");
+      return null;
+    }
+    // Runtime-selected specifier: the hashed URL differs per bb release.
+    const coreModule: unknown = await import(/* @vite-ignore */ coreUrl.href);
+    if (signal.aborted || !isMermaidModule(coreModule)) return null;
+    return { mermaid: coreModule.default, original: coreModule.default.render };
+  } catch (error) {
+    if (!signal.aborted) console.warn(`[agentic-mermaid] could not load bb's Mermaid module: ${String(error)}`);
+    return null;
+  }
 }
