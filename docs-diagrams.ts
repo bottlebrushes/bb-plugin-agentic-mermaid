@@ -15,7 +15,7 @@ export type DiagramRender = (id: string, text: string) => Promise<string>;
 
 /** Docs' editor root; `aria-label` comes from Docs' own editorProps and keeps other Tiptap editors out. */
 const DOCS_EDITOR = '.tiptap.ProseMirror[aria-label="Document content"]';
-const BLOCK_CLASS = "agentic-mermaid-docs";
+const BLOCK_CLASS = "beautiful-diagrams-docs";
 const RENDER_DELAY_MS = 250;
 const STYLE = `
 .${BLOCK_CLASS}[data-mode="preview"] > pre { display: none; }
@@ -94,7 +94,7 @@ class MermaidBlockView implements NodeView {
   readonly contentDOM = document.createElement("code");
   private readonly preview = document.createElement("div");
   private readonly error = document.createElement("div");
-  private readonly id = `agentic-mermaid-docs-${nextDiagramId++}`;
+  private readonly id = `beautiful-diagrams-docs-${nextDiagramId++}`;
   private renderedText: string | null = null;
   private renderSeq = 0;
   private timer: number | undefined;
@@ -227,7 +227,7 @@ export function installDocsDiagrams(render: DiagramRender): () => void {
       try {
         patch(editor);
       } catch (error) {
-        console.warn(`[agentic-mermaid] could not attach to a Docs editor: ${messageOf(error)}`);
+        console.warn(`[beautiful-diagrams] could not attach to a Docs editor: ${messageOf(error)}`);
       }
     }
   };

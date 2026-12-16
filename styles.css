@@ -1,0 +1,128 @@
+/* Beautiful Diagrams — the chat frame (diagram-fence.tsx). bb's tokens throughout,
+   so the frame follows the active theme in light and dark. */
+
+.bd-frame {
+  margin: 4px 0 16px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-recessed-solid, var(--background));
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.bd-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 4px 6px 4px 12px;
+  border-bottom: 1px solid var(--border-hairline, var(--border));
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+
+.bd-kind {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.bd-dot {
+  margin: 0 5px;
+  opacity: 0.6;
+}
+
+.bd-seg {
+  display: inline-flex;
+  margin-left: auto;
+  padding: 2px;
+  gap: 2px;
+  border-radius: 7px;
+  background: var(--state-hover);
+}
+
+.bd-seg button {
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 5px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+}
+
+.bd-seg button[aria-selected="true"] {
+  color: var(--foreground);
+  background: var(--card, var(--background));
+  box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / 12%);
+}
+
+.bd-actions {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.bd-btn {
+  height: 26px;
+  min-width: 26px;
+  padding: 0 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.bd-btn:hover:not(:disabled) {
+  color: var(--foreground);
+  background: var(--state-hover);
+}
+
+.bd-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bd-icon {
+  display: inline-grid;
+  place-items: center;
+  padding: 0;
+}
+
+.bd-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.bd-body {
+  display: flex;
+  justify-content: center;
+  padding: 20px 16px;
+  overflow-x: auto;
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 10%, transparent) 0 0.8px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+.bd-body > svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.bd-wait {
+  min-height: 160px;
+  background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--foreground) 5%, transparent), transparent);
+  background-size: 200% 100%;
+  animation: bd-shimmer 1.4s linear infinite;
+}
+
+@keyframes bd-shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+.bd-source {
+  max-height: 480px;
+  overflow: auto;
+  font-size: 12.5px;
+}

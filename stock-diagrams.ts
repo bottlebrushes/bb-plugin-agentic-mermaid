@@ -76,7 +76,7 @@ export function upgradeStockDiagrams(render: AgenticRender): () => void {
     scanQueued = false;
     for (const host of document.querySelectorAll(DIAGRAM_HOST)) {
       const svg = host.firstElementChild;
-      if (svg === null || svg.hasAttribute("data-agentic-mermaid") || attempted.has(svg)) continue;
+      if (svg === null || svg.hasAttribute("data-beautiful-diagrams") || attempted.has(svg)) continue;
       attempted.add(svg);
       const block = findDiagramBlock(host);
       if (block !== null) void upgrade(block, svg.id || "bb-mermaid");

@@ -1,6 +1,9 @@
-# Agentic Mermaid for bb
+# Beautiful Diagrams for bb
 
-Replaces bb's chat Mermaid renderer with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid. Every ```` ```mermaid ```` block in chat, in Markdown file previews, and in Docs documents (the `::docs` card and the Docs tab) renders through it. bb's own block chrome keeps working: the source toggle, copy, and the pan/zoom dialog.
+Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid.
+
+- **Chat replies:** each ```` ```mermaid ```` block in an assistant message renders in a frame (bb's code-fence plugin slot): a header with the diagram type, Diagram/Source toggle, Copy, SVG and PNG export and a full-screen view, over a dot-grid body. While a reply streams, and for diagrams agentic-mermaid can't draw, bb's own block shows instead.
+- **Markdown file previews and Docs documents** (the `::docs` card and the Docs tab) render through the same renderer, with bb's own block chrome there: the source toggle, copy, and the pan/zoom dialog.
 
 | Diagram | Renderer |
 |---|---|
@@ -15,17 +18,18 @@ Every diagram is laid out top-to-bottom, because bb's chat column is narrow and 
 ## Install
 
 ```sh
-cd bb-plugin-agentic-mermaid
+cd bb-plugin-beautiful-diagrams
 npm install
 bb plugin install . --yes
 ```
 
-Reload open bb windows afterwards. To turn it off, run `bb plugin disable agentic-mermaid`; diagrams go back to bb's renderer on the next page load.
+Reload open bb windows afterwards. To turn it off, run `bb plugin disable beautiful-diagrams`; diagrams go back to bb's renderer on the next page load.
 
 ## How it works
 
-bb has no plugin slot for Markdown code blocks, so the plugin works through bb internals:
+Chat uses bb's `experimental_codeFenceRenderer` slot (`diagram-fence.tsx`). File previews and Docs have no plugin slot, so the plugin works through bb internals there:
 
+- **Chat frame** (`diagram-fence.tsx`): renders the vertical layout through the same agentic-mermaid renderer. Export and full screen resolve bb's color tokens in the SVG so the file stands alone.
 - **Renderer swap** (`mermaid-renderer.ts`): bb lazily imports one hashed Mermaid module (`/assets/mermaid.core-<hash>.js`) and calls its `render(id, source)` for each diagram. The content script finds that URL in bb's bundle, imports the same module (ES modules are singletons per URL), and replaces `render`. Unwanted or failed renders call the original.
 - **Pre-load diagrams** (`stock-diagrams.ts`): on a page load bb draws visible diagrams before plugin bundles arrive, and caches them per page. A `MutationObserver` finds those stock SVGs, reads the block's Mermaid source from its React state, and swaps in the agentic-mermaid SVG through the block's own state setter.
 - **Docs** (`docs-diagrams.ts`): Docs is a Tiptap editor inside the builtin Docs plugin and does not use bb's chat Markdown. Tiptap exposes each editor on its root element, so the plugin installs a ProseMirror node view for `mermaid` code blocks in Docs editors. A node view only changes the display: the document, and the Markdown Docs autosaves, keeps the Mermaid source. The block shows the diagram; clicking it (or moving the cursor into it) in an editable document shows the source above a live preview. Other code blocks keep Docs' rendering.
@@ -44,5 +48,5 @@ Because it depends on bb internals, a bb update can break it. If the Mermaid mod
 
 ```sh
 npm run typecheck
-bb plugin build && bb plugin reload agentic-mermaid
+bb plugin build && bb plugin reload beautiful-diagrams
 ```

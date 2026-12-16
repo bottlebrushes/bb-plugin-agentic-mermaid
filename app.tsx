@@ -1,9 +1,11 @@
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
+import { DiagramFence } from "./diagram-fence";
 import { installAgenticMermaid } from "./mermaid-renderer";
+import "./styles.css";
 
 export default definePluginApp((app) => {
   app.contentScripts.register({
-    id: "agentic-mermaid-renderer",
+    id: "renderer",
     // Mount synchronously and install in the background: while a mount promise is
     // pending, bb attributes every DOM move to this plugin and blocks React's own
     // commits into the app root, and installing awaits network fetches.
@@ -14,8 +16,11 @@ export default definePluginApp((app) => {
           if (signal.aborted) disposer?.();
           else dispose = disposer;
         })
-        .catch((error: unknown) => console.warn(`[agentic-mermaid] install failed: ${String(error)}`));
+        .catch((error: unknown) => console.warn(`[beautiful-diagrams] install failed: ${String(error)}`));
       return () => dispose?.();
     },
   });
+
+  // Chat replies: the framed diagram. File previews and Docs keep the renderer swap above.
+  app.slots.experimental_codeFenceRenderer({ id: "diagram", languages: ["mermaid"], component: DiagramFence });
 });

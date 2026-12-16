@@ -1,12 +1,12 @@
 {
   "compilerOptions": {
     "strict": true,
-    "target": "ES2022",
+    "target": "ES2024",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "lib": [
-      "ES2022",
+      "ES2024",
       "DOM",
       "DOM.Iterable"
     ],
@@ -23,6 +23,7 @@
     "mermaid-renderer.ts",
     "renderer-route.ts",
     "stock-diagrams.ts",
-    "docs-diagrams.ts"
+    "docs-diagrams.ts",
+    "diagram-fence.tsx"
   ]
 }

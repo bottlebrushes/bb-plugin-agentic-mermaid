@@ -1,14 +1,14 @@
 {
-  "name": "bb-plugin-agentic-mermaid",
-  "version": "0.1.0",
+  "name": "bb-plugin-beautiful-diagrams",
+  "version": "0.2.0",
   "type": "module",
   "engines": {
-    "bb": ">=0.43",
-    "bbPluginSdk": ">=0.5.9"
+    "bb": ">=0.52",
+    "bbPluginSdk": ">=0.6.255"
   },
   "bb": {
-    "name": "Agentic Mermaid",
-    "description": "Replaces bb's chat Mermaid renderer with agentic-mermaid. Git graphs and unsupported diagram types keep the stock renderer.",
+    "name": "Beautiful Diagrams",
+    "description": "Mermaid diagrams that look designed: drawn by agentic-mermaid in your bb theme, laid out top-to-bottom for the chat column, in a frame with source view, copy, SVG/PNG export and full-screen view. Also renders diagrams in file previews and Docs.",
     "branding": {
       "icon": "./assets/icon.svg"
     },
@@ -20,7 +20,7 @@
     "agentic-mermaid": "0.4.1"
   },
   "devDependencies": {
-    "@get-bb/plugin-sdk": "0.5.9",
+    "@get-bb/plugin-sdk": "0.6.255",
     "@types/node": "^22.0.0",
     "typescript": "^5.7.0",
     "better-sqlite3": "^12.0.0",
@@ -29,7 +29,7 @@
     "@types/react": "^19.0.0",
     "@types/better-sqlite3": "^7.6.12"
   },
-  "description": "Replaces bb's chat Mermaid renderer with agentic-mermaid. Git graphs and unsupported diagram types keep the stock renderer.",
+  "description": "Beautiful Diagrams: every Mermaid diagram in bb drawn by agentic-mermaid in a Tern-style frame, laid out top-to-bottom, with source view, copy, SVG/PNG export and full-screen view.",
   "license": "MIT",
   "scripts": {
     "build": "bb plugin build",
@@ -38,9 +38,9 @@
   "author": "bottlebrushes",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bottlebrushes/bb-plugin-agentic-mermaid.git"
+    "url": "https://github.com/bottlebrushes/bb-plugin-beautiful-diagrams.git"
   },
-  "homepage": "https://github.com/bottlebrushes/bb-plugin-agentic-mermaid",
+  "homepage": "https://github.com/bottlebrushes/bb-plugin-beautiful-diagrams",
   "keywords": [
     "bb-plugin",
     "mermaid",

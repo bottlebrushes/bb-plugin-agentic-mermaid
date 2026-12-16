@@ -29,7 +29,7 @@ const SAFE_ID = /^[A-Za-z][\w-]*$/;
 // overrides, and bb's own tokens of those names would otherwise cascade in.
 // Values land in a style="" attribute, so they must not contain double quotes.
 const SURFACE = "var(--surface-recessed-solid, var(--background))";
-const RENDER_OPTIONS = {
+export const RENDER_OPTIONS = {
   bg: SURFACE,
   fg: "var(--foreground)",
   accent: "var(--primary)",
@@ -52,10 +52,10 @@ const FLOWCHART_HEADER = /^(\s*(?:flowchart(?:-elk)?|graph)\s+)(LR|RL)\b/i;
 const GITGRAPH_HEADER = /^(\s*gitGraph)(?:\s+LR)?\s*:?(\r?)$/i;
 /** `direction` statements: flowchart subgraphs, state, class, and ER diagrams. */
 const DIRECTION_STATEMENT = /^(\s*direction\s+)(LR|RL)\b/i;
-const PLUGIN_MARK = "data-agentic-mermaid";
+const PLUGIN_MARK = "data-beautiful-diagrams";
 
 /** First diagram keyword after front matter, `%%` comments/directives, and blank lines, lowercased. */
-function diagramKeyword(source: string): string {
+export function diagramKeyword(source: string): string {
   const lines = source.replace(FRONT_MATTER, "").split(/\r?\n/);
   for (const line of lines) {
     const trimmed = line.trim();
@@ -75,7 +75,7 @@ const VERTICAL_DIRECTION = (_match: string, head: string, direction: string) =>
  * Rewrites the flowchart/graph header, `direction` statements, and the gitGraph
  * orientation. Other families have no direction to change.
  */
-function verticalize(source: string): string {
+export function verticalize(source: string): string {
   const frontMatter = source.match(FRONT_MATTER)?.[0] ?? "";
   let headerSeen = false;
   const lines = source
@@ -197,16 +197,26 @@ function createAgenticRender(rendererUrl: string): AgenticRender {
     } catch (error) {
       // Unsupported family (sankey, block, kanban, ...) or a parse error: bb's
       // renderer either draws it or shows its own error state.
-      console.debug(`[agentic-mermaid] using bb's renderer (${family || "unknown"}): ${String(error)}`);
+      console.debug(`[beautiful-diagrams] using bb's renderer (${family || "unknown"}): ${String(error)}`);
       return null;
     }
   };
 }
 
+/**
+ * The renderer the chat frame (diagram-fence.tsx) draws with; set while the
+ * content script is installed. Null before that, and the frame falls back to bb's block.
+ */
+export let chatRender: AgenticRender | null = null;
+
 export async function installAgenticMermaid(pluginId: string, signal: AbortSignal): Promise<(() => void) | undefined> {
   const renderAgentic = createAgenticRender(
     new URL(`/api/v1/plugins/${pluginId}/http${RENDERER_ROUTE}/index.js`, location.origin).href,
   );
+  chatRender = renderAgentic;
+  signal.addEventListener("abort", () => {
+    if (chatRender === renderAgentic) chatRender = null;
+  });
   // Locating bb's Mermaid module can mean fetching and scanning the app bundle,
   // which takes seconds on a page that has not drawn chat Markdown yet. Docs only
   // needs it as the fallback renderer, so it starts now and waits for it then.
@@ -259,7 +269,7 @@ async function loadStockMermaid(signal: AbortSignal): Promise<{ mermaid: Mermaid
   try {
     const coreUrl = await findMermaidCoreUrl(signal);
     if (!coreUrl) {
-      console.warn("[agentic-mermaid] could not locate bb's Mermaid module; leaving the stock renderer in place");
+      console.warn("[beautiful-diagrams] could not locate bb's Mermaid module; leaving the stock renderer in place");
       return null;
     }
     // Runtime-selected specifier: the hashed URL differs per bb release.
@@ -267,7 +277,7 @@ async function loadStockMermaid(signal: AbortSignal): Promise<{ mermaid: Mermaid
     if (signal.aborted || !isMermaidModule(coreModule)) return null;
     return { mermaid: coreModule.default, original: coreModule.default.render };
   } catch (error) {
-    if (!signal.aborted) console.warn(`[agentic-mermaid] could not load bb's Mermaid module: ${String(error)}`);
+    if (!signal.aborted) console.warn(`[beautiful-diagrams] could not load bb's Mermaid module: ${String(error)}`);
     return null;
   }
 }
