@@ -58,6 +58,15 @@ function svgDataUrl(markup: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
 }
 
+/** For the full-screen view: paint the theme background and draw at twice the size. */
+function presentationSvg(markup: string, background: string): string {
+  const end = markup.indexOf(">");
+  const root = markup
+    .slice(0, end)
+    .replace(/\s(width|height)="([\d.]+)(px)?"/g, (_match, name: string, value: string) => ` ${name}="${Number(value) * 2}"`);
+  return `${root}><rect width="100%" height="100%" fill="${background}"/>${markup.slice(end + 1)}`;
+}
+
 function download(url: string, name: string): void {
   const link = document.createElement("a");
   link.href = url;
@@ -174,7 +183,7 @@ export function DiagramFence({ code, status, index, message, Original }: Experim
             disabled={rendered.status !== "ready"}
             onClick={() => {
               const svg = standalone();
-              if (svg) setExpanded(svgDataUrl(svg.markup));
+              if (svg) setExpanded(svgDataUrl(presentationSvg(svg.markup, svg.background)));
             }}
           >
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden>
