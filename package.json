@@ -8,7 +8,7 @@
   },
   "bb": {
     "name": "Beautiful Diagrams",
-    "description": "Mermaid diagrams that look designed: drawn by agentic-mermaid in your bb theme, laid out top-to-bottom for the chat column, in a frame with source view, copy, SVG/PNG export and full-screen view. Also renders diagrams in file previews and Docs.",
+    "description": "Draw every Mermaid diagram top-to-bottom in a framed view with source, copy, SVG and PNG export, and full screen.",
     "branding": {
       "icon": "./assets/icon.svg"
     },
@@ -29,7 +29,7 @@
     "@types/react": "^19.0.0",
     "@types/better-sqlite3": "^7.6.12"
   },
-  "description": "Beautiful Diagrams: every Mermaid diagram in bb drawn by agentic-mermaid in a Tern-style frame, laid out top-to-bottom, with source view, copy, SVG/PNG export and full-screen view.",
+  "description": "Draw every Mermaid diagram top-to-bottom in a framed view with source, copy, SVG and PNG export, and full screen.",
   "license": "MIT",
   "scripts": {
     "build": "bb plugin build",
@@ -44,6 +44,21 @@
   "keywords": [
     "bb-plugin",
     "mermaid",
-    "diagrams"
-  ]
+    "diagrams",
+    "flowchart",
+    "sequence-diagram",
+    "svg",
+    "png-export",
+    "docs"
+  ],
+  "bbMarketplace": {
+    "category": "thread-content",
+    "secondaryCategories": [
+      "file-viewers-and-editors"
+    ],
+    "screenshots": [
+      "./screenshots/diagram.png",
+      "./screenshots/source.png"
+    ]
+  }
 }
