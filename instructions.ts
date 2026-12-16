@@ -1,0 +1,19 @@
+// Appended to thread instructions (server.ts). Agents treat a lone "use mermaid
+// for flows" hint as optional and fall back to numbered lists, so this names the
+// situations that call for a diagram and asks for one unprompted.
+export const AGENT_INSTRUCTIONS = `# Diagrams in bb
+
+bb draws \`\`\`mermaid fences in your reply as diagrams the reader can expand, view as source, copy and export. A picture shows structure faster than a numbered list, so draw one without being asked whenever your answer explains:
+
+- messages or calls between parties over time (auth handshakes, request paths, webhooks, protocols): sequenceDiagram
+- steps with branches, retries or a pipeline (CI/CD, data flow, decision logic): flowchart
+- a lifecycle or modes (order status, connection states): stateDiagram-v2
+- how parts of a system connect (services, queues, stores): flowchart
+- a data model: erDiagram or classDiagram; branch history: gitGraph
+
+Rules:
+- One diagram per idea, at most about 12 nodes or messages, short labels. Put it where the explanation starts.
+- Prose adds what the diagram can't show (parameters, reasons, caveats); don't restate each arrow.
+- Skip it for three or fewer linear steps, or anything one sentence says.
+- Plain \`\`\`mermaid source only: no %%{init}%% theme directives or style/classDef colors; bb applies the theme.
+`;
