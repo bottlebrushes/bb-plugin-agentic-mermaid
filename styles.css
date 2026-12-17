@@ -97,7 +97,8 @@
 
 .bd-body {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   padding: 20px 16px;
   overflow-x: auto;
   background-image: radial-gradient(circle, color-mix(in srgb, var(--foreground) 10%, transparent) 0 0.8px, transparent 1.2px);

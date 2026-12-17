@@ -9,6 +9,7 @@ import {
   experimental_SourceCode as SourceCode,
   type ExperimentalCodeFenceRendererProps,
 } from "@get-bb/plugin-sdk/app";
+import { makeInteractive } from "./interactive";
 import { RENDER_OPTIONS, chatRender, diagramKeyword, verticalize } from "./mermaid-renderer";
 
 const KIND_LABEL: Record<string, string> = {
@@ -75,7 +76,8 @@ function standaloneSvg(svg: string, probeHost: HTMLElement): { markup: string; b
  * (LaTeX enhancers turn "(key = order_id)" into KaTeX HTML) otherwise reach
  * into the SVG's <text> and garble its labels. Theme custom properties and
  * fonts still inherit through the shadow boundary, and the SVG's id-scoped
- * styles and gradient references resolve inside it.
+ * styles and gradient references resolve inside it. The diagram is explorable
+ * (interactive.ts).
  */
 function DiagramBody({ svg }: { svg: string }) {
   const host = useRef<HTMLDivElement>(null);
@@ -83,6 +85,7 @@ function DiagramBody({ svg }: { svg: string }) {
     const element = host.current!;
     const root = element.shadowRoot ?? element.attachShadow({ mode: "open" });
     root.innerHTML = `<style>svg { max-width: 100%; height: auto; }</style>${svg}`;
+    return makeInteractive(root);
   }, [svg]);
   return <div ref={host} className="bd-body" />;
 }
