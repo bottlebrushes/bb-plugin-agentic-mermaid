@@ -39,12 +39,20 @@ export function makeInteractive(root: ShadowRoot): () => void {
     element.setAttribute("data-bd-node", "");
     element.setAttribute("tabindex", "0");
   }
-  const name = (id: string) => nodes.get(id)?.getAttribute("data-label") || id;
+  const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
+  /** What the reader sees on the node: its label, else its first text (C4, fishbone ids are generated). */
+  const name = (id: string) => {
+    if (/^_start\b/.test(id)) return "start";
+    if (/^_end\b/.test(id)) return "end";
+    const node = nodes.get(id);
+    return tidy(node?.getAttribute("data-label") || node?.querySelector("text")?.textContent || id);
+  };
   const relations: Relation[] = relationParts.map((element) => ({
     element,
     from: element.getAttribute("data-from")!,
     to: element.getAttribute("data-to")!,
-    label: element.getAttribute("data-label") ?? "",
+    // Sequence messages carry their text only in the ARIA description ("A to B: text").
+    label: tidy(element.getAttribute("data-label") ?? /:\s(.*)$/s.exec(element.getAttribute("aria-label") ?? "")?.[1] ?? ""),
   }));
   // Every relation element (edge, label box, message line) shares its endpoints.
   const relationElements = [...svg.querySelectorAll("[data-from][data-to]")];
