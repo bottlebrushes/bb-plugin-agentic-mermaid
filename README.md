@@ -4,6 +4,8 @@ Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](h
 
 ![A flowchart in an agent's reply, in the framed view](screenshots/diagram.png)
 
+![Exploring a flowchart: Server pinned with its neighbours lit and its connections listed](screenshots/explore.png)
+
 ![Flows and processes: flowchart, sequence, state, user journey, requirement](screenshots/gallery-flows.png)
 ![Systems and structure: class, entity relationship, architecture, C4, block, mindmap](screenshots/gallery-structure.png)
 ![Plans, boards and root causes: gantt, timeline, kanban, fishbone](screenshots/gallery-planning.png)
@@ -20,6 +22,8 @@ Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](h
 | anything agentic-mermaid can't render (zenuml, …) or fails to parse | bb's stock Mermaid |
 
 Kanban boards wrap their columns into rows that fit the chat column (`kanban.maxWidth`).
+
+**Explorable** (`interactive.ts`): chat diagrams render in a shadow root, and every diagram with relations becomes explorable from agentic-mermaid's SVG semantics (`data-id` and `data-label` on nodes, `data-from`/`data-to` on relations and their labels). Hover or focus a node or relation to light it up with its neighbours; click to pin and list its connections under the diagram; Escape or a click on empty space clears it.
 
 Colors come from bb's design tokens (`--foreground`, `--muted-foreground`, `--primary`, `--surface-recessed-solid`), so diagrams follow the active theme and switch between light and dark without re-rendering.
 

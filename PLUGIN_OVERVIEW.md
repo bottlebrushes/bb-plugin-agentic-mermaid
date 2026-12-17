@@ -7,6 +7,10 @@ Every ```` ```mermaid ```` block in an agent's reply opens in a clean frame: the
 - **SVG / PNG** — export the diagram exactly as you see it, colors included.
 - **Full screen** — open it large.
 
+## Explore any diagram
+
+Hover or tab to a box and it lights up with everything it connects to while the rest dims. Click it to pin that view and list its connections under the diagram, labels included. It works for flowcharts, sequences, state machines, class and entity diagrams, architecture, C4, block, requirement, mindmap, sankey and fishbone diagrams, from the diagram itself: nothing extra for the agent to write.
+
 ## 22 diagram types
 
 - **Flows and processes:** flowchart, sequence, state, user journey, requirement.

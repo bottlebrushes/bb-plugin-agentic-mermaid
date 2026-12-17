@@ -40,12 +40,16 @@ export function makeInteractive(root: ShadowRoot): () => void {
     element.setAttribute("tabindex", "0");
   }
   const tidy = (text: string) => text.replace(/\s+/g, " ").trim();
-  /** What the reader sees on the node: its label, else its first text (C4, fishbone ids are generated). */
+  /**
+   * What the reader sees on the node: its label, else the first line of its
+   * text (C4 and fishbone ids are generated; C4 adds type and description lines).
+   */
   const name = (id: string) => {
     if (/^_start\b/.test(id)) return "start";
     if (/^_end\b/.test(id)) return "end";
     const node = nodes.get(id);
-    return tidy(node?.getAttribute("data-label") || node?.querySelector("text")?.textContent || id);
+    const text = node?.querySelector("text");
+    return tidy(node?.getAttribute("data-label") || text?.querySelector("tspan")?.textContent || text?.textContent || id);
   };
   const relations: Relation[] = relationParts.map((element) => ({
     element,
