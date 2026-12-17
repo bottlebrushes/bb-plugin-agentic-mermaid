@@ -70,6 +70,23 @@ function standaloneSvg(svg: string, probeHost: HTMLElement): { markup: string; b
   return { markup, background };
 }
 
+/**
+ * The diagram lives in a shadow root. Plugins that rewrite chat text in place
+ * (LaTeX enhancers turn "(key = order_id)" into KaTeX HTML) otherwise reach
+ * into the SVG's <text> and garble its labels. Theme custom properties and
+ * fonts still inherit through the shadow boundary, and the SVG's id-scoped
+ * styles and gradient references resolve inside it.
+ */
+function DiagramBody({ svg }: { svg: string }) {
+  const host = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = host.current!;
+    const root = element.shadowRoot ?? element.attachShadow({ mode: "open" });
+    root.innerHTML = `<style>svg { max-width: 100%; height: auto; }</style>${svg}`;
+  }, [svg]);
+  return <div ref={host} className="bd-body" />;
+}
+
 function svgDataUrl(markup: string): string {
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
 }
@@ -217,7 +234,7 @@ export function DiagramFence({ code, status, index, message, Original }: Experim
         </div>
       ) : rendered.status === "ready" ? (
         // agentic-mermaid renders in strict mode (labels escaped, no external fetches) and the SVG's styles are scoped to its id.
-        <div className="bd-body" dangerouslySetInnerHTML={{ __html: rendered.svg }} />
+        <DiagramBody svg={rendered.svg} />
       ) : (
         <div className="bd-body bd-wait" aria-busy />
       )}

@@ -104,11 +104,6 @@
   background-size: 14px 14px;
 }
 
-.bd-body > svg {
-  max-width: 100%;
-  height: auto;
-}
-
 .bd-wait {
   min-height: 160px;
   background-image: linear-gradient(90deg, transparent, color-mix(in srgb, var(--foreground) 5%, transparent), transparent);
