@@ -7,9 +7,22 @@ Every ```` ```mermaid ```` block in an agent's reply opens in a clean frame: the
 - **SVG / PNG** — export the diagram exactly as you see it, colors included.
 - **Full screen** — open it large.
 
+## 22 diagram types
+
+- **Flows and processes:** flowchart, sequence, state, user journey, requirement.
+- **Systems and structure:** class, entity relationship, architecture, C4, block, mindmap.
+- **Plans, boards and root causes:** gantt, timeline, kanban, fishbone (Ishikawa).
+- **Charts and data:** pie, XY chart, quadrant, radar, sankey, treemap, packet.
+
+Git graphs and diagrams with syntax errors keep bb's own renderer, so nothing goes blank.
+
+## Agents draw without being asked
+
+With **Ask agents to draw diagrams** on (the default), agents answer flows, request paths, state machines, data models, funnels and incident causes with a diagram instead of a numbered list. Turn it off in the plugin's settings.
+
 ## Made for the chat column
 
-Left-to-right diagrams are laid out top-to-bottom, so a wide flowchart stays readable in bb's narrow, vertically scrolling chat instead of shrinking to a sliver. The source keeps what the agent wrote.
+Left-to-right diagrams are laid out top-to-bottom, so a wide flowchart stays readable in bb's narrow, vertically scrolling chat instead of shrinking to a sliver. Kanban boards wrap their columns into rows, and C4 diagrams place two shapes per row. The source keeps what the agent wrote.
 
 ## Follows your theme
 
@@ -18,10 +31,6 @@ Colors come from your active bb theme's text, accent and surface colors, and swi
 ## Everywhere you see Mermaid
 
 The same renderer draws diagrams in Markdown file previews and in Docs documents. In Docs, click a diagram to edit its source with a live preview.
-
-## Diagram types
-
-Flowchart, state, sequence, class, entity relationship, gantt, pie, mindmap, timeline, user journey, quadrant, XY chart, architecture and radar. Git graphs, other types (sankey, block, kanban, …) and diagrams with syntax errors keep bb's own renderer, so nothing goes blank.
 
 ## Requirements
 
