@@ -13,10 +13,10 @@ Hover or tab to a box and it lights up with everything it connects to while the 
 
 ## 22 diagram types
 
-- **Flows and processes:** flowchart, sequence, state, user journey, requirement.
-- **Systems and structure:** class, entity relationship, architecture, C4, block, mindmap.
-- **Plans, boards and root causes:** gantt, timeline, kanban, fishbone (Ishikawa).
 - **Charts and data:** pie, XY chart, quadrant, radar, sankey, treemap, packet.
+- **Plans, boards and root causes:** gantt, timeline, kanban, fishbone (Ishikawa).
+- **Systems and structure:** class, entity relationship, architecture, C4, block, mindmap.
+- **Flows and processes:** flowchart, sequence, state, user journey, requirement.
 
 Git graphs and diagrams with syntax errors keep bb's own renderer, so nothing goes blank.
 

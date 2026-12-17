@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-beautiful-diagrams",
-  "version": "0.4.4",
+  "version": "0.4.5",
   "type": "module",
   "engines": {
     "bb": ">=0.52",
@@ -60,12 +60,12 @@
       "file-viewers-and-editors"
     ],
     "screenshots": [
-      "./screenshots/diagram.png",
-      "./screenshots/explore.png",
-      "./screenshots/gallery-flows.png",
-      "./screenshots/gallery-structure.png",
+      "./screenshots/gallery-charts.png",
+      "./screenshots/explore-sankey.webp",
       "./screenshots/gallery-planning.png",
-      "./screenshots/gallery-charts.png"
+      "./screenshots/explore-c4.webp",
+      "./screenshots/gallery-structure.png",
+      "./screenshots/gallery-flows.png"
     ]
   }
 }
