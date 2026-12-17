@@ -2,6 +2,14 @@
 
 Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid.
 
+![A flowchart in an agent's reply, in the framed view](screenshots/diagram.png)
+
+![Flows and processes: flowchart, sequence, state, user journey, requirement](screenshots/gallery-flows.png)
+![Systems and structure: class, entity relationship, architecture, C4, block, mindmap](screenshots/gallery-structure.png)
+![Plans, boards and root causes: gantt, timeline, kanban, fishbone](screenshots/gallery-planning.png)
+![Charts and data: pie, XY chart, quadrant, radar, sankey, treemap, packet](screenshots/gallery-charts.png)
+![The source view](screenshots/source.png)
+
 - **Chat replies:** each ```` ```mermaid ```` block in an assistant message renders in a frame (bb's code-fence plugin slot): a header with the diagram type, Diagram/Source toggle, Copy, SVG and PNG export and a full-screen view, over a dot-grid body. While a reply streams, and for diagrams agentic-mermaid can't draw, bb's own block shows instead.
 - **Markdown file previews and Docs documents** (the `::docs` card and the Docs tab) render through the same renderer, with bb's own block chrome there: the source toggle, copy, and the pan/zoom dialog.
 
