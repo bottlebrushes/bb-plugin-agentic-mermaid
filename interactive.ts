@@ -11,7 +11,8 @@ svg[data-bd-focus] :is([data-from][data-to], [data-bd-node]):not([data-bd-on]) {
 svg :is([data-from][data-to], [data-bd-node]) { transition: opacity 120ms ease; }
 [data-bd-node] { cursor: pointer; outline: none; }
 [data-bd-node]:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-.bd-detail { margin-top: 10px; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); text-align: center; }
+.bd-detail { margin-top: 10px; min-height: 18px; font-size: 12px; line-height: 1.5; color: var(--muted-foreground); text-align: center; }
+.bd-detail[data-empty] { visibility: hidden; }
 .bd-detail b { color: var(--foreground); font-weight: 600; }
 `;
 
@@ -65,7 +66,8 @@ export function makeInteractive(root: ShadowRoot): () => void {
   style.textContent = DIM_STYLE;
   const detail = document.createElement("div");
   detail.className = "bd-detail";
-  detail.hidden = true;
+  // The line keeps its space while empty, so pinning doesn't push the reply below it down.
+  detail.setAttribute("data-empty", "");
   root.append(style, detail);
 
   let pinned: Element | null = null;
@@ -112,7 +114,7 @@ export function makeInteractive(root: ShadowRoot): () => void {
       if (incoming.length) detail.append(` — from ${incoming.join(", ")}`);
       if (outgoing.length) detail.append(`${incoming.length ? " ·" : " —"} to ${outgoing.join(", ")}`);
     }
-    detail.hidden = false;
+    detail.removeAttribute("data-empty");
   };
 
   const targetOf = (event: Event): Element | null => {
@@ -134,7 +136,7 @@ export function makeInteractive(root: ShadowRoot): () => void {
     if (target === null || target === pinned) {
       pinned = null;
       clear();
-      detail.hidden = true;
+      detail.setAttribute("data-empty", "");
       return;
     }
     pinned = target;
@@ -145,7 +147,7 @@ export function makeInteractive(root: ShadowRoot): () => void {
     if (event.key === "Escape" && pinned !== null) {
       pinned = null;
       clear();
-      detail.hidden = true;
+      detail.setAttribute("data-empty", "");
     } else if (event.key === "Enter" || event.key === " ") {
       const target = targetOf(event);
       if (target) {
