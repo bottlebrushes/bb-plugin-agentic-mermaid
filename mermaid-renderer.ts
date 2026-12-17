@@ -40,6 +40,8 @@ export const RENDER_OPTIONS = {
   font: "'Inter Variable', Inter",
   transparent: true,
   security: "strict",
+  // Kanban boards lay their columns out side by side; wrap them into rows that fit the chat column.
+  kanban: { maxWidth: 680 },
 } as const;
 
 type MermaidRenderResult = { svg: string; diagramType?: string; bindFunctions?: (element: Element) => void };
@@ -195,8 +197,8 @@ function createAgenticRender(rendererUrl: string): AgenticRender {
       const svg = await rendererModule.renderMermaidSVGAsync(text, { ...RENDER_OPTIONS, idPrefix: `${id}-` });
       return scopeSvg(svg, id);
     } catch (error) {
-      // Unsupported family (sankey, block, kanban, ...) or a parse error: bb's
-      // renderer either draws it or shows its own error state.
+      // Unsupported family (zenuml, ...) or a parse error: bb's renderer
+      // either draws it or shows its own error state.
       console.debug(`[beautiful-diagrams] using bb's renderer (${family || "unknown"}): ${String(error)}`);
       return null;
     }

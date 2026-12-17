@@ -7,9 +7,11 @@ Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](h
 
 | Diagram | Renderer |
 |---|---|
-| flowchart, state, sequence, class, ER, gantt, pie, mindmap, timeline, journey, quadrant, xychart, architecture, radar | agentic-mermaid |
-| gitGraph | bb's stock Mermaid (it draws git graphs better) |
-| anything agentic-mermaid can't render (sankey, block, kanban, …) or fails to parse | bb's stock Mermaid |
+| flowchart, state, sequence, class, ER, gantt, pie, mindmap, timeline, journey, quadrant, xychart, architecture, radar, sankey, C4, requirement, block, packet, kanban, treemap, ishikawa (fishbone) | agentic-mermaid |
+| gitGraph | bb's stock Mermaid (agentic-mermaid misplaces merges in a top-to-bottom git graph) |
+| anything agentic-mermaid can't render (zenuml, …) or fails to parse | bb's stock Mermaid |
+
+Kanban boards wrap their columns into rows that fit the chat column (`kanban.maxWidth`).
 
 Colors come from bb's design tokens (`--foreground`, `--muted-foreground`, `--primary`, `--surface-recessed-solid`), so diagrams follow the active theme and switch between light and dark without re-rendering.
 

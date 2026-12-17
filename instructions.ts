@@ -10,6 +10,8 @@ bb draws \`\`\`mermaid fences in your reply as diagrams the reader can expand, v
 - a lifecycle or modes (order status, connection states): stateDiagram-v2
 - how parts of a system connect (services, queues, stores): flowchart
 - a data model: erDiagram or classDiagram; branch history: gitGraph
+- quantities flowing between stages (funnels, budgets, traffic): sankey-beta
+- causes of a problem or incident: ishikawa; work by status: kanban; a system's people, containers and dependencies: C4Container
 
 Rules:
 - One diagram per idea, at most about 12 nodes or messages, short labels. Put it where the explanation starts.

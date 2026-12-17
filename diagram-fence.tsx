@@ -1,8 +1,8 @@
 // The chat frame for ```mermaid blocks in assistant replies (bb's code-fence slot).
 // Tern-style: a header naming the diagram type with Diagram/Source, Copy, Export
 // and full-screen controls, over a dot-grid body. The diagram is agentic-mermaid's,
-// laid out top-to-bottom; families it can't draw (gitGraph, sankey, ...) and
-// parse errors show bb's own block, whose renderer this plugin also upgrades.
+// laid out top-to-bottom; gitGraph, families it can't draw and parse errors
+// show bb's own block, whose renderer this plugin also upgrades.
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   experimental_ImageLightbox as ImageLightbox,
@@ -31,6 +31,22 @@ const KIND_LABEL: Record<string, string> = {
   xychart: "xy chart",
   "architecture-beta": "architecture",
   "radar-beta": "radar",
+  sankey: "sankey",
+  "sankey-beta": "sankey",
+  c4context: "C4 context",
+  c4container: "C4 container",
+  c4component: "C4 component",
+  c4dynamic: "C4 dynamic",
+  c4deployment: "C4 deployment",
+  requirementdiagram: "requirement",
+  block: "block",
+  "block-beta": "block",
+  packet: "packet",
+  "packet-beta": "packet",
+  kanban: "kanban",
+  treemap: "treemap",
+  "treemap-beta": "treemap",
+  ishikawa: "fishbone",
 };
 
 type Rendered = { status: "loading" } | { status: "ready"; svg: string } | { status: "fallback" };
