@@ -5,7 +5,7 @@ Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](h
 ![Charts and data: pie, XY chart, quadrant, radar, sankey, treemap, packet](screenshots/gallery-charts.png)
 ![Exploring a sankey: hover and click a stage or a flow to light up its connections](screenshots/explore-sankey.webp)
 ![Plans, boards and root causes: gantt, timeline, kanban, fishbone](screenshots/gallery-planning.png)
-![Exploring a C4 diagram: click a container to see what it talks to](screenshots/explore-c4.webp)
+![Exploring a mindmap: click a branch to light it up, or the root to see everything it holds](screenshots/explore-mindmap.webp)
 ![Systems and structure: class, entity relationship, architecture, C4, block, mindmap](screenshots/gallery-structure.png)
 ![Flows and processes: flowchart, sequence, state, user journey, requirement](screenshots/gallery-flows.png)
 ![A flowchart in an agent's reply, in the framed view](screenshots/diagram.png)
