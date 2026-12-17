@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-beautiful-diagrams",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "type": "module",
   "engines": {
     "bb": ">=0.52",
@@ -65,8 +65,7 @@
       "./screenshots/gallery-flows.png",
       "./screenshots/gallery-structure.png",
       "./screenshots/gallery-planning.png",
-      "./screenshots/gallery-charts.png",
-      "./screenshots/source.png"
+      "./screenshots/gallery-charts.png"
     ]
   }
 }
