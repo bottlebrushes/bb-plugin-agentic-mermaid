@@ -42,6 +42,9 @@ export const RENDER_OPTIONS = {
   security: "strict",
   // Kanban boards lay their columns out side by side; wrap them into rows that fit the chat column.
   kanban: { maxWidth: 680 },
+  // C4 places four shapes per row by default, about 1,500px wide; two per row fits
+  // the chat column. A diagram's own UpdateLayoutConfig or front matter still wins.
+  mermaidConfig: { c4: { c4ShapeInRow: 2, c4BoundaryInRow: 1 } },
 } as const;
 
 type MermaidRenderResult = { svg: string; diagramType?: string; bindFunctions?: (element: Element) => void };
@@ -160,6 +163,10 @@ function scopeRules(rules: CSSRuleList, root: string): void {
 function scopeSvg(svg: string, id: string): string {
   return svg
     .replace(/^<svg\b/, `<svg id="${id}" ${PLUGIN_MARK}=""`)
+    // Sankey links multiply-blend, which turns them black over a dark theme's
+    // background (and in a dark export); at their 50% opacity, normal blending
+    // reads on light and dark alike.
+    .replaceAll("mix-blend-mode:multiply", "mix-blend-mode:normal")
     .replace(/<style>([\s\S]*?)<\/style>/g, (_match, css: string) => {
       const sheet = new CSSStyleSheet();
       sheet.replaceSync(css);
