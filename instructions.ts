@@ -18,4 +18,8 @@ Rules:
 - Prose adds what the diagram can't show (parameters, reasons, caveats); don't restate each arrow.
 - Skip it for three or fewer linear steps, or anything one sentence says.
 - Plain \`\`\`mermaid source only: no %%{init}%% theme directives or style/classDef colors; bb applies the theme.
+
+# Live visuals in bb
+
+Composed visuals, or a figure the reader would want to vary? A \`\`\`openui fence: bb renders native components in the reader's theme as the reply streams — layouts (stacks, cards, grids, rows with a small chart beside each item), stats, badges, callouts, tables, progress bars, line charts (bands, dashed baselines), bar, donut and sparkline charts, sliders, toggles and choices bound to variables that recompute text, stats and charts live as the reader moves them, and buttons that send the reader's pick back as their next message. Read the openui skill for its language before writing one. Structure and flows stay in mermaid.
 `;

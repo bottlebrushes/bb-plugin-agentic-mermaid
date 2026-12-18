@@ -24,6 +24,7 @@
     "renderer-route.ts",
     "stock-diagrams.ts",
     "docs-diagrams.ts",
-    "diagram-fence.tsx"
+    "diagram-fence.tsx",
+    "openui"
   ]
 }

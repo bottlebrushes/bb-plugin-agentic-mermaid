@@ -1,6 +1,7 @@
 import { definePluginApp } from "@get-bb/plugin-sdk/app";
 import { DiagramFence } from "./diagram-fence";
 import { installAgenticMermaid } from "./mermaid-renderer";
+import { OpenUIFence } from "./openui/fence";
 import "./styles.css";
 
 export default definePluginApp((app) => {
@@ -23,4 +24,6 @@ export default definePluginApp((app) => {
 
   // Chat replies: the framed diagram. File previews and Docs keep the renderer swap above.
   app.slots.experimental_codeFenceRenderer({ id: "diagram", languages: ["mermaid"], component: DiagramFence });
+  // Live visuals: OpenUI Lang drawn with this plugin's components (openui/).
+  app.slots.experimental_codeFenceRenderer({ id: "openui", languages: ["openui"], component: OpenUIFence });
 });

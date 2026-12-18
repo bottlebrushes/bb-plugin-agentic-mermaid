@@ -1,9 +1,9 @@
 {
   "sdkMajor": 0,
   "sdkVersion": "0.6.255",
-  "artifactFormatVersion": 1,
+  "artifactFormatVersion": 2,
   "pluginId": "beautiful-diagrams",
-  "pluginVersion": "0.4.6",
+  "pluginVersion": "0.5.0",
   "builtWith": {
     "bbVersion": "0.52.0",
     "pluginSdkVersion": "0.6.255"
@@ -12,5 +12,13 @@
     "jsxRuntime",
     "pluginSdkApp",
     "react"
-  ]
+  ],
+  "chunks": [
+    "chunks/chunk-4AI5NEIL.js",
+    "chunks/chunk-BD4IF4RC.js"
+  ],
+  "entryChunks": [
+    "chunks/chunk-4AI5NEIL.js"
+  ],
+  "chunkRuntimeSlots": []
 }
