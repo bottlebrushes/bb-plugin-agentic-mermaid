@@ -16,7 +16,7 @@ export default async function plugin(bb: BbPluginApi) {
       type: "boolean",
       label: "Ask agents to draw diagrams",
       description:
-        "Add a short guide to every thread's instructions asking agents to answer flows, sequences, state machines and architectures with a Mermaid diagram. Applies when a thread's agent session next starts.",
+        "Add a short guide to every thread's instructions asking agents to answer flows, sequences, state machines and architectures with a Mermaid diagram, and to use live openui visuals where numbers are worth comparing or varying. Applies when a thread's agent session next starts.",
       default: true,
     },
   });

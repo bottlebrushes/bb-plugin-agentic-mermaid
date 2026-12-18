@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-beautiful-diagrams",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "type": "module",
   "engines": {
     "bb": ">=0.52",
@@ -8,7 +8,7 @@
   },
   "bb": {
     "name": "Beautiful Diagrams",
-    "description": "Draw 22 kinds of Mermaid diagram — flowcharts to sankeys, C4 and kanban boards — in a framed view with source, copy, SVG and PNG export, and full screen.",
+    "description": "Draw 22 kinds of Mermaid diagram — flowcharts to sankeys, C4 and kanban boards — with source, copy, export and full screen, plus live OpenUI visuals: stats, small charts and sliders that recompute as you move them.",
     "branding": {
       "icon": "./assets/icon.svg"
     },
@@ -51,14 +51,14 @@
     "bb-plugin",
     "mermaid",
     "diagrams",
+    "generative-ui",
     "flowchart",
     "sequence-diagram",
     "sankey",
     "c4",
     "kanban",
     "gantt",
-    "charts",
-    "svg"
+    "charts"
   ],
   "bbMarketplace": {
     "category": "thread-content",
@@ -67,11 +67,11 @@
     ],
     "screenshots": [
       "./screenshots/gallery-charts.png",
+      "./screenshots/gallery-live.png",
+      "./screenshots/explore-openui.webp",
       "./screenshots/explore-sankey.webp",
       "./screenshots/gallery-planning.png",
-      "./screenshots/explore-mindmap.webp",
-      "./screenshots/gallery-structure.png",
-      "./screenshots/gallery-flows.png"
+      "./screenshots/explore-mindmap.webp"
     ]
   }
 }

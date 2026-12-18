@@ -3,6 +3,8 @@
 Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](https://github.com/adewale/agentic-mermaid), a maintained fork of beautiful-mermaid.
 
 ![Charts and data: pie, XY chart, quadrant, radar, sankey, treemap, packet](screenshots/gallery-charts.png)
+![Live visuals from an openui block: a stats strip, rows with compact charts, a line chart and donut, and cards whose sliders, toggles and choices recompute their values](screenshots/gallery-live.png)
+![Dragging a slider in an openui block: projected p95 and cache nodes recompute, and the note turns from within to over the target](screenshots/explore-openui.webp)
 ![Exploring a sankey: hover and click a stage or a flow to light up its connections](screenshots/explore-sankey.webp)
 ![Plans, boards and root causes: gantt, timeline, kanban, fishbone](screenshots/gallery-planning.png)
 ![Exploring a mindmap: click a branch to light it up, or the root to see everything it holds](screenshots/explore-mindmap.webp)
@@ -23,6 +25,8 @@ Formerly Agentic Mermaid. Renders bb's Mermaid diagrams with [agentic-mermaid](h
 
 Kanban boards wrap their columns into rows that fit the chat column (`kanban.maxWidth`).
 
+**Live visuals** (`openui/`): ```` ```openui ```` blocks hold [OpenUI Lang](https://www.openui.com/docs/openui-lang) programs, rendered as they stream by OpenUI's runtime (`@openuidev/react-lang`) with this plugin's own components — the split ChatGPT's Intelligent UI uses: the model composes, the app owns the look. The catalog (`openui/schema.ts`) has layouts (Stack, Card, Grid, Rows/Row), content (Heading, Text, Stat, Badge, Callout, Table, Progress), charts (LineChart with uncertainty bands and dashed baselines, BarChart, Donut, Sparkline; `compact` makes thumbnails for rows and small multiples), controls bound to `$variables` (Slider, Toggle, Choice) and Button, plus `@Format` for display numbers. Interactions run in the browser; `@ToAssistant` sends the reader's pick to the thread as their next message, and control positions survive scrolling. Colors come from bb's tokens (`--primary`, `--success`, `--warning`, `--destructive`, `--pr-merged`, `--attention` for series and tones). The runtime is a dynamic import, so bb fetches it only when a reply holds a block. Agents learn the language from the `openui` skill (`skills/openui/SKILL.md`), generated from the catalog by `npm run skill:openui`; thread instructions only describe what blocks can draw and point at it.
+
 **Explorable** (`interactive.ts`): chat diagrams render in a shadow root, and every diagram with relations becomes explorable from agentic-mermaid's SVG semantics (`data-id` and `data-label` on nodes, `data-from`/`data-to` on relations and their labels). Hover or focus a node or relation to light it up with its neighbours; click to pin and list its connections under the diagram; Escape or a click on empty space clears it.
 
 Colors come from bb's design tokens (`--foreground`, `--muted-foreground`, `--primary`, `--surface-recessed-solid`), so diagrams follow the active theme and switch between light and dark without re-rendering.
@@ -36,6 +40,8 @@ cd bb-plugin-beautiful-diagrams
 npm install
 bb plugin install . --yes
 ```
+
+After changing `openui/schema.ts`, run `npm run skill:openui` to regenerate the agents' guide.
 
 Reload open bb windows afterwards. To turn it off, run `bb plugin disable beautiful-diagrams`; diagrams go back to bb's renderer on the next page load.
 

@@ -11,6 +11,12 @@ Every ```` ```mermaid ```` block in an agent's reply opens in a clean frame: the
 
 Hover or tab to a box and it lights up with everything it connects to while the rest dims. Click it to pin that view and list its connections under the diagram, labels included. It works for flowcharts, sequences, state machines, class and entity diagrams, architecture, C4, block, requirement, mindmap, sankey and fishbone diagrams, from the diagram itself: nothing extra for the agent to write.
 
+## Live visuals, in your theme
+
+Agents can also compose a live interface right in the reply, the way ChatGPT's Intelligent UI does: a strip of stats, a list where each item gets its own small chart, line charts with uncertainty bands and dashed targets, bars, donuts and sparklines, and sliders, toggles and choices that recompute the numbers and charts as you move them. Buttons send your pick back to the agent as your next message.
+
+It is built on the open [OpenUI](https://www.openui.com) language: the agent writes a short OpenUI program, and Beautiful Diagrams draws every part with its own components in your theme's colors. It renders as the reply streams, works offline, and loads only when a reply uses it.
+
 ## 22 diagram types
 
 - **Charts and data:** pie, XY chart, quadrant, radar, sankey, treemap, packet.
@@ -22,7 +28,7 @@ Git graphs and diagrams with syntax errors keep bb's own renderer, so nothing go
 
 ## Agents draw without being asked
 
-With **Ask agents to draw diagrams** on (the default), agents answer flows, request paths, state machines, data models, funnels and incident causes with a diagram instead of a numbered list. Turn it off in the plugin's settings.
+With **Ask agents to draw diagrams** on (the default), agents answer flows, request paths, state machines, data models, funnels and incident causes with a diagram instead of a numbered list, and reach for a live visual when the reader would want to compare or vary numbers. Turn it off in the plugin's settings.
 
 ## Made for the chat column
 
